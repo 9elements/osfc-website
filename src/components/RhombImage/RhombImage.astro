@@ -4,15 +4,18 @@ import { getImage } from "astro:assets";
 
 interface Props {
   name: string;
-  image: ImageMetadata;
+  /** The logo; required unless `text` is given */
+  image?: ImageMetadata;
+  /** Renders this text in a dashed, transparent tile instead of a logo (e.g. a "YOU?" sponsor slot) */
+  text?: string;
   size?: "s" | "m" | "l";
   href?: string;
   /** Opens in a new tab */
   external?: boolean;
   /** Appends ?utm_source=osfc.io to external links */
   utm?: boolean;
-  /** Overrides the logo box inside the 330×330 rhomb */
-  box?: { imageSize: number; offset: number };
+  /** Overrides the logo box inside the 330×330 rhomb; offsetY (defaults to offset) allows optical centering */
+  box?: { imageSize: number; offset: number; offsetY?: number };
   /** Sponsor tier, renders the tier gradient frame */
   tier?: "gold" | "silver" | "bronze";
 }
@@ -20,6 +23,7 @@ interface Props {
 const {
   name,
   image,
+  text,
   size,
   href,
   external = false,
@@ -28,16 +32,24 @@ const {
   tier,
 } = Astro.props;
 
-const { imageSize, offset } =
-  box ??
-  (size === "m"
-    ? { imageSize: 230, offset: 50 }
-    : size === "s"
-      ? { imageSize: 160, offset: 85 }
-      : { imageSize: 330, offset: 0 });
+const {
+  imageSize,
+  offset,
+  offsetY = offset,
+}: { imageSize: number; offset: number; offsetY?: number } = box ??
+(size === "m"
+  ? { imageSize: 230, offset: 50 }
+  : size === "s"
+    ? { imageSize: 160, offset: 85 }
+    : { imageSize: 330, offset: 0 });
 
-const imageSrc =
-  image.format === "svg"
+if (!image && !text) {
+  console.error(`RhombImage "${name}" needs either an image or a text.`);
+}
+
+const imageSrc = !image
+  ? undefined
+  : image.format === "svg"
     ? image.src
     : (await getImage({ src: image, width: imageSize * 2, format: "webp" }))
         .src;
@@ -61,10 +73,20 @@ const svgA11y = href
   : { role: "img", "aria-label": name };
 ---
 
-<div class="rhomb-image">
+<div class:list={["rhomb-image", text && "rhomb-image--text"]}>
   <LinkTag {...linkProps}>
     {
-      tier ? (
+      text ? (
+        <svg class="rhomb-image__svg" viewBox="0 0 330 330" {...svgA11y}>
+          <polygon
+            class="rhomb-image__outline"
+            points="2.5 188 2.5 142 142 2.5 188 2.5 327.5 142 327.5 188 188 327.5 142 327.5"
+          />
+          <text class="rhomb-image__text" x="165" y="165">
+            {text}
+          </text>
+        </svg>
+      ) : tier ? (
         <svg class="rhomb-image__svg" viewBox="0 0 330 330" {...svgA11y}>
           <path
             d="M0 189v-48L141 0h48l141 141v48L189 330h-48L0 189Z"
@@ -81,7 +103,7 @@ const svgA11y = href
             height={imageSize}
             width={imageSize}
             x={offset}
-            y={offset}
+            y={offsetY}
             href={imageSrc}
           />
         </svg>
@@ -99,7 +121,7 @@ const svgA11y = href
             height={imageSize}
             width={imageSize}
             x={offset}
-            y={offset}
+            y={offsetY}
             href={imageSrc}
           />
         </svg>

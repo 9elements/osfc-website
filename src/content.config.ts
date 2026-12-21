@@ -107,6 +107,8 @@ const sponsors = defineCollection({
       linkText: z.string().optional(),
       sponsor: z.enum(["gold", "silver", "bronze"]),
       size: logoSize,
+      /** Conference years sponsored; the homepage shows the sponsors of currentYear */
+      years: z.array(z.number().int()).optional(),
     }),
 });
 
