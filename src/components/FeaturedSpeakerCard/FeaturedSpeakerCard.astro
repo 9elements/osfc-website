@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
 import type { FeaturedSpeaker } from "@/data/featuredSpeakers";
 
 interface Props {
@@ -9,7 +10,22 @@ interface Props {
 }
 
 const { speaker, headingLevel = 3, class: className } = Astro.props;
-const { name, portrait, jobTitle, organization, url } = speaker;
+const { name, portrait, jobTitle, organization, url, linkedin, previousTalk } =
+  speaker;
+const links = [
+  {
+    icon: "linkedin",
+    href: linkedin,
+    text: "LinkedIn",
+    context: ` profile of ${name}`,
+  },
+  {
+    icon: "youtube",
+    href: previousTalk,
+    text: "Watch a previous OSFC talk",
+    context: ` by ${name}`,
+  },
+].filter(({ href }) => href);
 const Heading = `h${headingLevel}`;
 ---
 
@@ -24,6 +40,7 @@ const Heading = `h${headingLevel}`;
           height={500}
           densities={[1, 2]}
           fit="cover"
+          position="top"
         />
       ) : (
         <svg
@@ -53,6 +70,25 @@ const Heading = `h${headingLevel}`;
     </Heading>
     <p class="text-400-500 weight-bold leading-tight">{jobTitle}</p>
     <p class="text-400-500 leading-tight">{organization}</p>
+    {
+      links.length > 0 && (
+        <ul class="featured-speaker__links | text-400" role="list">
+          {links.map(({ icon, href, text, context }) => (
+            <li>
+              <Icon
+                name={icon}
+                class="featured-speaker__icon"
+                aria-hidden="true"
+              />
+              <a href={href} target="_blank" rel="noopener">
+                {text}
+                <span class="sr-only">{`${context} (opens in a new tab)`}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
   </div>
 </article>
 

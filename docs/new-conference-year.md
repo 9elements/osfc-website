@@ -146,11 +146,15 @@ Keep the files of past years; nothing else uses them, but they document past con
 
 ### Featured speakers
 
-The cards use `src/components/FeaturedSpeakerCard/`; the list is `featuredSpeakers` in `src/data/featuredSpeakers.ts`. Each entry has `name`, `portrait`, `jobTitle` and `organization`, and optionally `url` (links the name) and `bio` (not shown yet). Portraits go into `src/assets/images/featured-speakers/` and are cropped to 4:5.
+The cards use `src/components/FeaturedSpeakerCard/`; the list is `featuredSpeakers` in `src/data/featuredSpeakers.ts`. Each entry has `name`, `portrait`, `jobTitle` and `organization`, and optionally `url` (links the name), `linkedin`, `previousTalk` (YouTube recording) and `bio` (not shown yet). Portraits go into `src/assets/images/featured-speakers/` and are cropped to 4:5.
 
 Step by step, with an example: [featured-speakers.md](featured-speakers.md).
 
 **Placeholder:** while the list is empty, `npm run dev` shows one grey "Speaker Name" card so the layout can be reviewed. Production builds (`npm run build`, Netlify) never render it and leave the whole section out. The placeholder disappears as soon as the list has a real entry.
+
+### Organized by
+
+The tiles come from `src/content/organizers/`. The 9elements tile shows the general 9elements logo and links to the 9elements Cyber Security website (`https://9esec.io/`). This is intentional; keep both.
 
 ### Sponsored by
 
@@ -170,8 +174,7 @@ Sponsors without the current year keep their page under `/sponsors/…`; they're
 ### Still to come for 2027
 
 - **OSFC 2027 information page:** not built yet. The About card has a commented spot for a "More about OSFC 2027" button; add the button once the page exists.
-- **Featured speakers:** no confirmed speakers yet, so the section is hidden on the published site.
-- **Organizer tile:** the 9elements tile will switch to the general 9elements logo.
+- **More featured speakers:** Bryan Cantrill is the first confirmed speaker and is in the list. Add others the same way.
 
 ---
 

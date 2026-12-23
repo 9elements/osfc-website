@@ -1,4 +1,5 @@
 .featured-speaker {
+  height: 100%;
   background: var(--color-light-gray);
   color: var(--color-dark-gray);
   text-align: left;
@@ -16,6 +17,7 @@
 
   img {
     object-fit: cover;
+    object-position: top;
   }
 }
 
@@ -35,4 +37,24 @@
   &:focus-visible {
     text-decoration: underline;
   }
+}
+
+.featured-speaker__links {
+  display: grid;
+  gap: var(--space-200);
+  padding: var(--space-300) 0 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-200);
+  }
+}
+
+.featured-speaker__icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  color: var(--color-violet);
 }

@@ -255,9 +255,11 @@ Conference data (schedule, talks, speakers, breaks, videos) comes from Pretalx.
 - Section order in `src/pages/index.astro`: Hero, About OSFC, Featured Speakers, Organized by, Our Mission, Projects, Sponsored by, Newsletter. Styles in `src/styles/pages/home.css`; the violet band, coral diagonal and mint diagonal are pseudo-elements on the section wrappers, so sections can grow without breaking them
 - Year-specific and changed by hand per conference: the hero logo (`src/assets/svg/osfc-{year}-logo.svg`) with its sr-only text, the Oscar artwork (`src/assets/svg/oscar-{year}.svg`) with its alt text, and the About copy. Keep past years' files
 - Featured speakers: `FeaturedSpeakerCard` component, data in `src/data/featuredSpeakers.ts`. While the list is empty, `getFeaturedSpeakers()` returns a placeholder in dev only (`import.meta.env.DEV`); production leaves the section out. Never put placeholder speakers in the list itself. Guide: [docs/featured-speakers.md](docs/featured-speakers.md)
+- Featured speaker links are optional: `url` (name), `linkedin` and `previousTalk` (YouTube). Portraits are cropped to 4:5 from the top edge
+- Organized by: the 9elements tile intentionally combines the general 9elements logo with a link to 9elements Cyber Security (`https://9esec.io/`)
 - Sponsored by: current-year sponsors, then a non-clickable `RhombImage` with `text="YOU?"` (dashed outline), then the CTA to `mailto:info@osfc.io`
 - `RhombImage` options: `box` (with optional `offsetY`) tunes the logo position, `text` renders a text tile instead of an image. Keep both optional so other tiles stay unchanged
-- Pending for 2027: the OSFC 2027 information page (the About card has a commented spot for its button) and the final featured speakers. The 2026 recap page `/info/` stays but isn't linked from the homepage
+- Pending for 2027: the OSFC 2027 information page (the About card has a commented spot for its button) and further featured speakers. The 2026 recap page `/info/` stays but isn't linked from the homepage
 
 ## SEO
 
