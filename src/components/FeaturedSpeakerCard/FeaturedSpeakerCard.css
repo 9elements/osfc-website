@@ -1,0 +1,60 @@
+.featured-speaker {
+  height: 100%;
+  background: var(--color-light-gray);
+  color: var(--color-dark-gray);
+  text-align: left;
+}
+
+.featured-speaker__portrait {
+  aspect-ratio: 4 / 5;
+  background: var(--color-silver);
+
+  img,
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  img {
+    object-fit: cover;
+    object-position: top;
+  }
+}
+
+.featured-speaker__silhouette {
+  fill: var(--color-light-gray);
+}
+
+.featured-speaker__body {
+  padding: var(--space-600) var(--space-600) var(--space-700);
+}
+
+.featured-speaker__name a {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+}
+
+.featured-speaker__links {
+  display: grid;
+  gap: var(--space-200);
+  padding: var(--space-300) 0 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-200);
+  }
+}
+
+.featured-speaker__icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  color: var(--color-violet);
+}

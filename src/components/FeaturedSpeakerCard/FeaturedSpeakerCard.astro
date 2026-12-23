@@ -1,0 +1,97 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import type { FeaturedSpeaker } from "@/data/featuredSpeakers";
+
+interface Props {
+  speaker: FeaturedSpeaker;
+  headingLevel?: 2 | 3 | 4;
+  class?: string;
+}
+
+const { speaker, headingLevel = 3, class: className } = Astro.props;
+const { name, portrait, jobTitle, organization, url, linkedin, previousTalk } =
+  speaker;
+const links = [
+  {
+    icon: "linkedin",
+    href: linkedin,
+    text: "LinkedIn",
+    context: ` profile of ${name}`,
+  },
+  {
+    icon: "youtube",
+    href: previousTalk,
+    text: "Watch a previous OSFC talk",
+    context: ` by ${name}`,
+  },
+].filter(({ href }) => href);
+const Heading = `h${headingLevel}`;
+---
+
+<article class:list={["featured-speaker", className]}>
+  <div class="featured-speaker__portrait">
+    {
+      portrait ? (
+        <Image
+          src={portrait}
+          alt=""
+          width={400}
+          height={500}
+          densities={[1, 2]}
+          fit="cover"
+          position="top"
+        />
+      ) : (
+        <svg
+          class="featured-speaker__silhouette"
+          viewBox="0 0 400 500"
+          aria-hidden="true"
+        >
+          <circle cx="200" cy="190" r="78" />
+          <path d="M60 500c0-92 63-158 140-158s140 66 140 158Z" />
+        </svg>
+      )
+    }
+  </div>
+  <div class="featured-speaker__body | stack-200">
+    <Heading
+      class="featured-speaker__name | text-peach text-600-700 weight-bold uppercase leading-flat"
+    >
+      {
+        url ? (
+          <a href={url} target="_blank" rel="noopener">
+            {name}
+          </a>
+        ) : (
+          name
+        )
+      }
+    </Heading>
+    <p class="text-400-500 weight-bold leading-tight">{jobTitle}</p>
+    <p class="text-400-500 leading-tight">{organization}</p>
+    {
+      links.length > 0 && (
+        <ul class="featured-speaker__links | text-400" role="list">
+          {links.map(({ icon, href, text, context }) => (
+            <li>
+              <Icon
+                name={icon}
+                class="featured-speaker__icon"
+                aria-hidden="true"
+              />
+              <a href={href} target="_blank" rel="noopener">
+                {text}
+                <span class="sr-only">{`${context} (opens in a new tab)`}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</article>
+
+<style is:global>
+  @import "./FeaturedSpeakerCard.css" layer(blocks);
+</style>

@@ -235,7 +235,8 @@ Conference data (schedule, talks, speakers, breaks, videos) comes from Pretalx.
 - `npm run pretalx:sync` refreshes all years, `npm run pretalx:sync -- 2026` one year
 - Per-year sources and quirks live in [src/utils/pretalx/years.js](src/utils/pretalx/years.js). A new year starts there; the full checklist is [docs/new-conference-year.md](docs/new-conference-year.md). Keep that guide in sync when year-dependent code changes
 - `live: true` on a year fetches it from Pretalx during the build instead of reading the snapshot. A failed fetch fails the build
-- `currentYear` in `years.js` decides what's archived (years below it). The navigation, homepage venue text and talk back links derive from the newest year and `currentYear`; don't hardcode years in pages
+- `currentYear` in `years.js` decides what's archived (years below it). The navigation, the homepage mission button and talk back links derive from the newest year and `currentYear`; the homepage headings and sponsor selection use `currentYear`. Don't hardcode years in pages; the homepage's year-specific artwork and About copy are the exception (see Homepage)
+- Without `TALKS_OSFC_TOKEN`, local development sets the live year to `live: false` in `years.js` as a temporary workaround. That change must never be committed
 - Tokens come from `.env` (see `.env.example`): `PRETALX_TOKEN` for pretalx.com, `TALKS_OSFC_TOKEN` for talks.osfc.io
 - Authenticated responses contain private data (emails, reviews, internal notes). Everything passes through the allowlist in [src/utils/pretalx/sanitize.js](src/utils/pretalx/sanitize.js) before it is saved or rendered. Only add fields there that are public
 - Pages read the data through the `conferenceYears` content collection (`getEntry("conferenceYears", "2025")`)
@@ -246,7 +247,20 @@ Conference data (schedule, talks, speakers, breaks, videos) comes from Pretalx.
 - Markdown collections in `src/content/` are defined in `src/content.config.ts`: `pages`, `projects`, `organizers`, `sponsors`, `team`
 - Images in frontmatter are relative paths, validated with the `image()` schema helper
 - Team and projects follow the hand-picked list in `src/data/order.ts` (by content file name); unlisted entries, organizers and sponsors are sorted alphabetically by name
+- Sponsors list the conference years they sponsored in `years` (optional); the homepage shows those of `currentYear`. Every sponsor keeps its `/sponsors/…` page
 - Render Markdown bodies with `renderPageMarkdown()` from `src/utils/conference.js` (markdown-it, same options as the old 11ty site), not Astro's `render()`
+
+## Homepage
+
+- Section order in `src/pages/index.astro`: Hero, About OSFC, Featured Speakers, Organized by, Our Mission, Projects, Sponsored by, Newsletter. Styles in `src/styles/pages/home.css`; the violet band, coral diagonal and mint diagonal are pseudo-elements on the section wrappers, so sections can grow without breaking them
+- Year-specific and changed by hand per conference: the hero logo (`src/assets/svg/osfc-{year}-logo.svg`) with its sr-only text, the Oscar artwork (`src/assets/svg/oscar-{year}.svg`) with its alt text, and the About copy. Keep past years' files
+- Featured speakers: `FeaturedSpeakerCard` component, data in `src/data/featuredSpeakers.ts`. Only entries with `published: true` are shown. While none is published, `getFeaturedSpeakers()` returns a placeholder in dev only (`import.meta.env.DEV`); production leaves the section out. Never put placeholder speakers in the list itself. Guide: [docs/featured-speakers.md](docs/featured-speakers.md)
+- `published: false` keeps a speaker out of the build, including the portrait file (`remove-unpublished-portraits.ts`), but not out of the public GitHub repository. Don't name unannounced speakers in docs, commits or pull requests
+- Featured speaker links are optional: `url` (name), `linkedin` and `previousTalk` (YouTube). Portraits are cropped to 4:5 from the top edge
+- Organized by: the 9elements tile intentionally combines the general 9elements logo with a link to 9elements Cyber Security (`https://9esec.io/`)
+- Sponsored by: current-year sponsors, then a non-clickable `RhombImage` with `text="YOU?"` (dashed outline), then the CTA to `mailto:info@osfc.io`
+- `RhombImage` options: `box` (with optional `offsetY`) tunes the logo position, `text` renders a text tile instead of an image. Keep both optional so other tiles stay unchanged
+- Pending for 2027: the OSFC 2027 information page (the About card has a commented spot for its button) and further featured speakers. The 2026 recap page `/info/` stays but isn't linked from the homepage
 
 ## SEO
 

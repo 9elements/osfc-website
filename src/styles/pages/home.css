@@ -1,278 +1,318 @@
-.mission {
-  margin-top: var(--space-900);
+/*
+  Homepage composition: a violet band for the conference sections, a diagonal
+  coral transition behind the mission card, light gray for the community
+  sections and a mint diagonal towards the newsletter.
+  The diagonals are CSS gradients at a fixed 45° angle, anchored to their own
+  sections, so they follow the content instead of the page height.
+*/
+
+.home {
+  --home-gap: clamp(var(--space-major), 16vw, 15rem);
+  --home-transition-gap: clamp(var(--space-major), 29vw, 26rem);
+  --home-mint: rgb(124 222 206 / 0.3);
+}
+
+/*
+  The violet sits one layer below the hero's circuit decoration (z-index -1,
+  positioned against the page like on the original site) and continues behind
+  the site header.
+*/
+.home__conference {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -30rem 0 0;
+    z-index: -2;
+    background: var(--color-violet);
+  }
+
+  > * + * {
+    margin-top: var(--home-gap);
+  }
+}
+
+.home-card {
+  background: var(--color-light-gray);
+  padding: clamp(var(--space-600), 4vw, var(--space-900));
+}
+
+/* About OSFC (venue) */
+
+.venue {
+  position: relative;
+
+  /* Room for the deco line above the card, right under the hero logo */
+  @media (--lg) {
+    margin-top: 18rem;
+  }
+}
+
+/* The artwork brings its own tile and drop shadow; the tile fills about 90% of the SVG */
+.venue__oscar {
+  width: min(20rem, 100%);
+  margin-inline: auto;
 
   @media (--md) {
-    margin-top: var(--space-900);
+    width: 24rem;
   }
 
-  .rhomb-image {
-    max-width: 18rem;
-    margin-inline: auto;
+  @media (--lg) {
+    width: 28rem;
+    margin-inline: 0;
+  }
+}
+
+.venue__layout {
+  display: grid;
+  gap: var(--space-major);
+  align-items: center;
+
+  @media (--lg) {
+    grid-template-columns: minmax(0, 34rem) auto;
+    justify-content: space-between;
+  }
+}
+
+.venue__text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-500);
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: calc(-1 * var(--space-700));
+    left: calc(-1 * var(--wrapper-padding-inline));
+    width: min(90vw, 36rem);
+    aspect-ratio: 570 / 69;
+    translate: 0 -100%;
+    background: url("@/assets/images/beams/deco-line-01.svg") no-repeat;
+    background-size: 100% auto;
+    pointer-events: none;
 
     @media (--lg) {
-      margin-inline: unset;
-      margin-left: auto;
+      left: -5vw;
     }
   }
+}
 
-  .rhomb-image__svg {
-    width: 18rem;
-    margin-inline: auto;
+/* Featured Speakers: fixed-width cards, centered as a group, up to three per row */
+
+.featured-speakers {
+  text-align: center;
+}
+
+.featured-speakers__grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-800);
+
+  > li {
+    width: min(20rem, 100%);
+  }
+}
+
+/* Organized by */
+
+.organizer {
+  text-align: center;
+}
+
+.organizer__tiles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(var(--space-500), 5vw, var(--space-major));
+
+  .rhomb-image {
+    width: clamp(9rem, 24vw, 20rem);
+  }
+}
+
+/* Our Mission: sits on the diagonal transition from violet to light gray */
+
+.mission {
+  position: relative;
+  margin-block: var(--home-transition-gap);
+
+  /*
+    Box centered on the mission card and taller than the viewport is wide, so
+    its top right corner is always violet and its bottom left corner never is.
+    The stripe runs through the card's center.
+  */
+  &::before {
+    --stripe: clamp(5rem, 15.5vw, 17rem);
+
+    content: "";
+    position: absolute;
+    inset: -75vw 0;
+    z-index: -1;
+    background: linear-gradient(
+      135deg,
+      var(--color-violet) calc(50% - var(--stripe)),
+      var(--color-peach) calc(50% - var(--stripe)) calc(50% + var(--stripe)),
+      transparent calc(50% + var(--stripe))
+    );
+    pointer-events: none;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -0.75rem;
+    width: 26rem;
+    aspect-ratio: 560 / 839;
+    background: url("@/assets/images/beams/deco-line-05.svg") no-repeat;
+    background-size: 100% auto;
+    pointer-events: none;
+    display: none;
 
     @media (--lg) {
-      margin-inline: unset;
-      margin-left: auto;
+      display: block;
     }
   }
 }
 
 .mission__text {
-  background-color: var(--color-light-gray);
-  max-width: 70ch;
-  margin-left: auto;
-  margin-right: auto;
-  padding: min(5%, 3rem);
+  max-width: 44rem;
+  margin-inline: auto;
 }
 
-.venue {
-  position: relative;
-  min-height: 20vw;
+/* Projects and Sponsored by: staggered rows of equal diamond tiles */
 
-  .rhomb-image {
-    max-width: 28rem;
-    margin-left: auto;
-  }
-
-  .rhomb-image__svg {
-    width: 18rem;
-    margin-inline: auto;
-
-    @media (--md) {
-      width: 24rem;
-      margin-inline: unset;
-      margin-left: auto;
-    }
-
-    @media (--lg) {
-      width: 28rem;
-    }
-  }
-}
-
-.venue__beam {
-  position: absolute;
-  pointer-events: none;
-  z-index: 2;
-  width: clamp(70rem, 233vw, 100%);
-  right: 0;
-  top: 17rem;
-  max-width: none;
-
-  @media (--lg) {
-    top: -20rem;
-  }
-}
-
-.venue__text {
-  max-width: 60ch;
-  position: relative;
-  z-index: 999;
-  padding: 1rem;
-
-  &::before {
-    pointer-events: none;
-    position: relative;
-    display: block;
-    left: -6rem;
-    width: 90vw;
-    aspect-ratio: 570/219;
-    background: url("@/assets/images/beams/deco-line-01.svg");
-    background-size: 100% auto;
-    background-repeat: no-repeat;
-    content: "";
-
-    @media (--md) {
-      left: -1vw;
-      width: min(45vw, 48rem);
-    }
-
-    @media (--lg) {
-      left: -5vw;
-      position: absolute;
-      top: 0;
-      translate: 0 -85%;
-    }
-  }
-}
-
-.projects {
-  position: relative;
+.projects,
+.sponsors {
   text-align: center;
-  margin-top: 12rem;
+}
+
+.tile-grid {
+  --tile: 13.5rem;
+
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  row-gap: var(--space-300);
+  margin-inline: auto;
+
+  > * {
+    grid-column-end: span 2;
+    padding-inline: var(--space-200);
+  }
+
+  > :nth-child(4n + 3) {
+    grid-column-start: 2;
+  }
 
   @media (--md) {
-    text-align: right;
-  }
-  @media (--lg) {
-    margin-top: 13rem;
-  }
+    grid-template-columns: repeat(7, 1fr);
+    max-width: calc(var(--tile) * 3.5);
 
-  &::before {
-    pointer-events: none;
-    position: absolute;
-    right: -0.75rem;
-    top: -25rem;
-    width: 20.02rem;
-    height: 40.2rem;
-    background: url("@/assets/images/beams/deco-line-02.svg");
-    background-size: 100% auto;
-    background-repeat: no-repeat;
-    content: "";
-    display: none;
+    > :nth-child(4n + 3) {
+      grid-column-start: auto;
+    }
 
-    @media (--lg) {
-      display: block;
+    > :nth-child(6n + 4) {
+      grid-column-start: 2;
     }
   }
-  &::after {
-    pointer-events: none;
-    position: absolute;
-    left: -0.75rem;
-    top: -2rem;
-    width: 35.02vw;
-    height: 50.2vw;
-    background: url("@/assets/images/beams/deco-line-03.svg");
-    background-size: 100% auto;
-    background-repeat: no-repeat;
-    content: "";
-    display: none;
 
-    @media (--lg) {
-      display: block;
+  @media (--lg) {
+    grid-template-columns: repeat(9, 1fr);
+    max-width: calc(var(--tile) * 4.5);
+
+    > :nth-child(6n + 4) {
+      grid-column-start: auto;
+    }
+
+    > :nth-child(8n + 5) {
+      grid-column-start: 2;
     }
   }
 }
 
-.organizer {
-  position: relative;
-  text-align: center;
+/*
+  Sponsored by: the same tile size as the projects grid, but in centered rows,
+  so a few sponsors (or just the YOU? tile) stay balanced
+*/
+.sponsors__tiles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: var(--space-300);
 
-  @media (--lg) {
-    text-align: left;
-  }
-
-  &::before {
-    pointer-events: none;
-    position: absolute;
-    right: -0.75rem;
-    top: -10rem;
-    width: 28.02rem;
-    height: 60.2rem;
-    background: url("@/assets/images/beams/deco-line-05.svg");
-    background-size: 100% auto;
-    background-repeat: no-repeat;
-    content: "";
-    display: none;
-
-    @media (--lg) {
-      display: block;
-    }
-
-    @media (--xl) {
-      width: 33.02rem;
-      top: -12rem;
-    }
+  > * {
+    width: clamp(9rem, 28vw, 13.5rem);
+    padding-inline: var(--space-200);
   }
 }
 
-.sponsors {
-  position: relative;
-  text-align: center;
-  margin-top: 12rem;
-
-  @media (--lg) {
-    text-align: right;
-  }
-
-  .scroll-gallery {
-    display: flex;
-    gap: 2rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-
-    /* Scrollbar style */
-    &::-webkit-scrollbar {
-      height: 0.5rem;
-    }
-  }
-
-  .scroll-gallery__image {
-    position: relative;
-    margin-bottom: 1rem;
-    scroll-snap-align: start;
-    aspect-ratio: 1;
-    max-width: 100%;
-    max-height: 100%;
-    width: 15rem;
-    height: 15rem;
-    padding: 1rem;
-
-    img {
-      width: 100%;
-      aspect-ratio: 1;
-      object-fit: contain;
-    }
-
-    p {
-      position: absolute;
-      top: 0;
-      left: 0;
-    }
-  }
-}
-
-.sponsors__beam {
-  position: absolute;
-  pointer-events: none;
-  z-index: 2;
-  width: clamp(70rem, 233vw, 90rem);
-  right: 0;
-  top: 15rem;
-  max-width: none;
-
-  @media (--lg) {
-    top: 10vh;
-  }
-}
-
-.sponsors__beam--1 {
-  top: 10vh;
-  left: 0;
-  display: none;
-
-  @media (--lg) {
-    display: block;
-  }
-}
-
-.sponsors__beam--2 {
-  top: 30vh;
-  left: 0;
-  display: none;
-
-  @media (--lg) {
-    display: block;
-  }
-}
-
-.newsletter {
-  text-align: center;
+.sponsors__cta {
+  max-width: 46rem;
+  margin-inline: auto;
 
   .button {
     font-size: var(--space-600);
   }
 }
 
-.venue__address {
-  font-style: normal;
+/* Sponsored by and Newsletter: mint diagonal from the sponsors heading down to the footer */
+
+.home__community {
+  position: relative;
+  container-type: inline-size;
+
+  > * + * {
+    margin-top: var(--home-gap);
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -10rem;
+    z-index: -1;
+    background: linear-gradient(
+      135deg,
+      transparent calc(70.71cqw + 4rem),
+      var(--home-mint) calc(70.71cqw + 4rem)
+    );
+    pointer-events: none;
+  }
+}
+
+.projects + .home__community {
+  margin-top: var(--home-gap);
+}
+
+.newsletter {
+  position: relative;
+  text-align: center;
+
+  h2 {
+    font-size: var(--text-800-900);
+  }
+
+  .button {
+    font-size: var(--space-600);
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 16rem;
+    aspect-ratio: 1;
+    background: url("@/assets/images/beams/deco-line-03.svg") no-repeat;
+    background-size: 100% auto;
+    pointer-events: none;
+    display: none;
+
+    @media (--lg) {
+      display: block;
+    }
+  }
 }
