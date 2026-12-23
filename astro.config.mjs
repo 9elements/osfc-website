@@ -2,6 +2,7 @@
 import "dotenv/config";
 import { defineConfig } from "astro/config";
 import { generateVarUtils } from "./src/utils/build-scripts/generate-variables-utilities.ts";
+import { removeUnpublishedPortraits } from "./src/utils/build-scripts/remove-unpublished-portraits.ts";
 
 import icon from "astro-icon";
 import sitemap from "@astrojs/sitemap";
@@ -23,5 +24,10 @@ export default defineConfig({
     domains: ["pretalx.com", "talks.osfc.io", "cfp.osfc.io"],
   },
 
-  integrations: [generateVarUtils(), icon(), sitemap()],
+  integrations: [
+    generateVarUtils(),
+    removeUnpublishedPortraits(),
+    icon(),
+    sitemap(),
+  ],
 });

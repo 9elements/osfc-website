@@ -127,7 +127,7 @@ The homepage is `src/pages/index.astro`, styled by `src/styles/pages/home.css`. 
 | :---------------- | :------------------------------------------------------------ | :------------------------------------------------------------- |
 | Hero              | The year's logo with the dates, the animated circuit lines    | `src/assets/svg/osfc-2027-logo.svg`                            |
 | About OSFC 2027   | Text card and Oscar artwork                                   | Text in `index.astro`, artwork `src/assets/svg/oscar-2027.svg` |
-| Featured Speakers | Portrait cards, hidden while there are none                   | `src/data/featuredSpeakers.ts`                                 |
+| Featured Speakers | Portrait cards, hidden while none is published                | `src/data/featuredSpeakers.ts`                                 |
 | Organized by      | Organizer tiles                                               | `src/content/organizers/`                                      |
 | Our Mission       | Mission text with the schedule or archive button              | `index.astro`, button from `years.js`                          |
 | Projects          | Project tiles                                                 | `src/content/projects/`, order in `src/data/order.ts`          |
@@ -150,7 +150,9 @@ The cards use `src/components/FeaturedSpeakerCard/`; the list is `featuredSpeake
 
 Step by step, with an example: [featured-speakers.md](featured-speakers.md).
 
-**Placeholder:** while the list is empty, `npm run dev` shows one grey "Speaker Name" card so the layout can be reviewed. Production builds (`npm run build`, Netlify) never render it and leave the whole section out. The placeholder disappears as soon as the list has a real entry.
+**Publishing:** an entry appears only with `published: true`. Keep `published: false` until the speaker is announced. This hides them on the website, but not in the public GitHub repository.
+
+**Placeholder:** while no speaker is published, `npm run dev` shows one grey "Speaker Name" card so the layout can be reviewed. Production builds (`npm run build`, Netlify) never render it and leave the whole section out. The placeholder disappears as soon as a speaker is published.
 
 ### Organized by
 
@@ -174,7 +176,7 @@ Sponsors without the current year keep their page under `/sponsors/…`; they're
 ### Still to come for 2027
 
 - **OSFC 2027 information page:** not built yet. The About card has a commented spot for a "More about OSFC 2027" button; add the button once the page exists.
-- **More featured speakers:** Bryan Cantrill is the first confirmed speaker and is in the list. Add others the same way.
+- **More featured speakers:** the first one is published. Add others, or hide one with `published: false`, as described above.
 
 ---
 

@@ -2,6 +2,8 @@ import type { ImageMetadata } from "astro";
 import bryanCantrill from "@/assets/images/featured-speakers/bryan-cantrill.jpeg";
 
 export interface FeaturedSpeaker {
+  /** Only speakers with `true` are shown; leave it `false` until they are announced */
+  published?: boolean;
   name: string;
   /** Imported from src/assets/images/featured-speakers/, cropped to 4:5 from the top edge */
   portrait?: ImageMetadata;
@@ -19,10 +21,11 @@ export interface FeaturedSpeaker {
 
 /**
  * Featured speakers on the homepage, in display order. The section is hidden
- * while this list is empty. See docs/featured-speakers.md.
+ * while none of them is published. See docs/featured-speakers.md.
  */
 export const featuredSpeakers: FeaturedSpeaker[] = [
   {
+    published: true,
     name: "Bryan Cantrill",
     portrait: bryanCantrill,
     jobTitle: "Co-founder & CTO",
@@ -39,10 +42,12 @@ const placeholderSpeaker: FeaturedSpeaker = {
 };
 
 /**
- * The speakers to render. While the list is empty, the dev server shows one
+ * The speakers to render. While none is published, the dev server shows one
  * neutral placeholder card for design review; production builds never do.
  */
-export const getFeaturedSpeakers = (): FeaturedSpeaker[] =>
-  featuredSpeakers.length > 0 || !import.meta.env.DEV
-    ? featuredSpeakers
+export const getFeaturedSpeakers = (): FeaturedSpeaker[] => {
+  const published = featuredSpeakers.filter((speaker) => speaker.published);
+  return published.length > 0 || !import.meta.env.DEV
+    ? published
     : [placeholderSpeaker];
+};
